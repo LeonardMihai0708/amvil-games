@@ -1,0 +1,36 @@
+{
+  "hub": {
+    "name": "Amvil Games",
+    "tagline": "Hub modern pentru jocuri web."
+  },
+  "games": [
+    {
+      "id": "ashen-veil",
+      "title": "Ashen Veil",
+      "subtitle": "Fortăreața de sub Cenușă",
+      "genre": "RPG tactic 3D",
+      "status": "playable",
+      "featured": true,
+      "duration": "25–40 min",
+      "path": "/games/ashen-veil/",
+      "cover": "ashen",
+      "tags": ["poveste", "alegeri", "echipă", "lupte"],
+      "summary": "Condu trei eroi prin fortăreața Osthold, ia decizii care schimbă loialitatea companionilor și înfruntă un dragon de cenușă.",
+      "story": "Sigiliul de sub Osthold a crăpat. Kaelen, Seraphina și Vex traversează podul, pădurea de cristale și sanctuarul sângelui. Fiecare alegere lasă urme în epilog."
+    },
+    {
+      "id": "dustline",
+      "title": "Dustline",
+      "subtitle": "Site-uri, economie, rundă după rundă",
+      "genre": "FPS tactic 3D",
+      "status": "playable",
+      "featured": false,
+      "duration": "10–20 min",
+      "path": "/games/dustline/",
+      "cover": "dustline",
+      "tags": ["fps", "runde", "echipă", "tactic"],
+      "summary": "Intră pe T sau CT, cumpără arme între runde și câștigă prin eliminare, plantare sau dezamorsare pe site-urile A și B.",
+      "story": "O curte prăfuită, două site-uri și un ceas care nu iartă. Dustline e un shooter tactic în browser: freeze time, buy menu, C4 și primul team la 6 runde."
+    }
+  ]
+}

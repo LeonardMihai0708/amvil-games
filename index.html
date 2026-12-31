@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amvil Games — Hub de jocuri</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563eb'/><path d='M16 7.2 25.4 24h-3.5l-1.7-3.6h-8.4L10.1 24H6.6L16 7.2zm0 6.1-2.7 5.6h5.4L16 13.3z' fill='white'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    (() => {
+      const saved = localStorage.getItem("amvil-theme") || localStorage.getItem("coloane-theme");
+      const theme = saved === "light" || saved === "dark"
+        ? saved
+        : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="/hub/css/hub.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" data-link>
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>
+        <strong>Amvil Games</strong>
+        <small>Hub de jocuri web</small>
+      </span>
+    </a>
+    <nav class="nav" id="main-nav">
+      <a href="/" data-link>Catalog</a>
+      <a href="/biblioteca" data-link>Bibliotecă</a>
+      <a href="/profil" data-link>Profil</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Schimbă tema"></button>
+      <div class="auth-slot" id="auth-slot"></div>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Meniu">Meniu</button>
+    </div>
+  </header>
+
+  <main id="app" class="app"></main>
+
+  <footer class="site-footer">
+    <p>Amvil Games este un hub pentru jocuri web. Contul salvează progresul; fiecare joc își păstrează propriul stil.</p>
+  </footer>
+
+  <script type="module" src="/hub/js/app.js"></script>
+</body>
+</html>

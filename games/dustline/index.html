@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dustline — FPS tactic 3D</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+  <div id="crosshair" class="hidden" aria-hidden="true"></div>
+
+  <div id="title-screen" class="overlay">
+    <div class="title-card">
+      <div class="kicker">Amvil Games prezintă</div>
+      <h1>DUSTLINE</h1>
+      <p>FPS tactic pe runde. Alege tabăra, cumpără în freeze time și câștigă site-ul A sau B. Primul team la 6 runde ia meciul.</p>
+      <div class="team-row">
+        <button id="btn-join-t" class="team-btn t" type="button">Intră pe T</button>
+        <button id="btn-join-ct" class="team-btn ct" type="button">Intră pe CT</button>
+      </div>
+      <div class="controls-grid">
+        <div><strong>WASD</strong> mișcare</div>
+        <div><strong>Click</strong> foc</div>
+        <div><strong>B</strong> buy menu</div>
+        <div><strong>E</strong> plant / defuse</div>
+        <div><strong>R</strong> reload</div>
+        <div><strong>1-4</strong> arme / C4</div>
+        <div><strong>Enter</strong> intră pe T</div>
+      </div>
+      <a class="hub-link" href="/">Înapoi la Amvil Games</a>
+    </div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div class="top-hud">
+      <div class="score t"><span>T</span><strong id="score-t">0</strong></div>
+      <div class="timer-box">
+        <div id="round-label">RUNDA 1</div>
+        <div id="round-timer">1:15</div>
+        <div id="phase-label">FREEZE</div>
+      </div>
+      <div class="score ct"><strong id="score-ct">0</strong><span>CT</span></div>
+    </div>
+    <div id="killfeed"></div>
+    <canvas id="radar" width="148" height="148"></canvas>
+    <div class="bottom-hud">
+      <div class="vitals">
+        <div><span>HP</span><strong id="hp-val">100</strong></div>
+        <div><span>ARM</span><strong id="armor-val">0</strong></div>
+        <div><span>$</span><strong id="money-val">800</strong></div>
+      </div>
+      <div class="weapon-box">
+        <div id="weapon-name">Glock</div>
+        <div id="ammo-val">20 / 80</div>
+      </div>
+    </div>
+    <div id="use-prompt" class="hidden"></div>
+    <div id="banner" class="hidden"></div>
+  </div>
+
+  <div id="buy-menu" class="overlay hidden">
+    <div class="buy-card">
+      <div class="buy-head">
+        <h2>Buy Menu</h2>
+        <div>Bani: $<span id="buy-money">800</span></div>
+      </div>
+      <div id="buy-grid" class="buy-grid"></div>
+      <button id="btn-close-buy" class="hub-link" type="button">Închide [B]</button>
+    </div>
+  </div>
+
+  <div id="end-screen" class="overlay hidden">
+    <div class="title-card">
+      <h1 id="end-title">Victorie</h1>
+      <p id="end-copy"></p>
+      <button id="btn-rematch" class="team-btn t" type="button">Meci nou</button>
+      <a class="hub-link" href="/">Înapoi la Amvil Games</a>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

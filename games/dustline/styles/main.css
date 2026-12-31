@@ -1,0 +1,152 @@
+:root {
+  --bg: #0d0c0a;
+  --panel: rgba(16, 14, 11, 0.88);
+  --line: rgba(232, 196, 122, 0.28);
+  --text: #f3ead7;
+  --muted: #b9aa90;
+  --t: #d59a3a;
+  --ct: #5aa0d6;
+  --danger: #d4543c;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: "IBM Plex Sans", sans-serif; }
+#game-canvas { display: block; width: 100%; height: 100%; }
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 7, 6, 0.62);
+  z-index: 20;
+}
+
+.hidden { display: none !important; }
+
+.title-card, .buy-card {
+  width: min(560px, calc(100% - 32px));
+  padding: 28px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+
+.kicker { color: var(--t); letter-spacing: 0.16em; text-transform: uppercase; font-size: 12px; }
+h1, h2 { font-family: Oswald, sans-serif; letter-spacing: 0.08em; margin: 8px 0 12px; }
+h1 { font-size: 56px; }
+.title-card p, .muted { color: var(--muted); line-height: 1.5; }
+
+.team-row { display: flex; gap: 12px; margin: 18px 0; }
+.team-btn, .hub-link, .buy-item {
+  border: 1px solid var(--line);
+  background: #1a1712;
+  color: var(--text);
+  padding: 12px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  justify-content: center;
+}
+.team-btn.t { background: #6a4514; }
+.team-btn.ct { background: #1d4664; }
+.controls-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+.hub-link { margin-top: 8px; }
+
+#hud { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+.top-hud {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+.score, .timer-box {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  min-width: 92px;
+  padding: 8px 12px;
+  text-align: center;
+}
+.score { display: flex; gap: 10px; align-items: center; font-family: Oswald, sans-serif; font-size: 28px; }
+.score.t { color: var(--t); }
+.score.ct { color: var(--ct); }
+.timer-box { min-width: 140px; }
+#round-timer { font-family: Oswald, sans-serif; font-size: 28px; }
+#phase-label, #round-label { font-size: 11px; letter-spacing: 0.14em; color: var(--muted); }
+
+#killfeed {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 260px;
+}
+.kill-row {
+  background: rgba(10, 9, 8, 0.72);
+  border-left: 3px solid var(--t);
+  padding: 6px 8px;
+  font-size: 13px;
+}
+
+#radar {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  background: rgba(10, 12, 10, 0.72);
+  border: 1px solid var(--line);
+}
+
+.bottom-hud {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+}
+.vitals, .weapon-box {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 10px 14px;
+}
+.vitals { display: flex; gap: 18px; }
+.vitals span, .weapon-box { color: var(--muted); }
+.vitals strong, #ammo-val { display: block; color: var(--text); font-family: Oswald, sans-serif; font-size: 26px; }
+#weapon-name { color: var(--text); font-weight: 700; }
+
+#crosshair {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 2px solid rgba(255, 236, 196, 0.9);
+  border-radius: 50%;
+  z-index: 12;
+  pointer-events: none;
+}
+
+#use-prompt, #banner {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 8px 14px;
+}
+#use-prompt { bottom: 92px; }
+#banner { top: 96px; font-family: Oswald, sans-serif; letter-spacing: 0.08em; }
+
+.buy-head { display: flex; justify-content: space-between; align-items: center; }
+.buy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+.buy-item { flex-direction: column; align-items: flex-start; gap: 4px; }
+.buy-item small { color: var(--muted); font-weight: 500; }
+.buy-item:disabled { opacity: 0.45; cursor: default; }
