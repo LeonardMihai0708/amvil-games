@@ -1,0 +1,19 @@
+{
+  "id": "memory-flip",
+  "title": "Memory Matrix",
+  "category": "puzzle",
+  "accent": "violet",
+  "featured": false,
+  "description": "Găsește toate cele 8 perechi ascunse în cât mai puține mutări.",
+  "controls": "Click / Tap sau Tab + Enter pe cărți",
+  "icon": {
+    "shapes": [
+      { "tag": "rect", "attrs": { "x": 24, "y": 16, "width": 50, "height": 68, "rx": 8, "fill": "#a78bfa", "opacity": "0.5" } },
+      { "tag": "rect", "attrs": { "x": 86, "y": 16, "width": 50, "height": 68, "rx": 8, "fill": "#a78bfa" } },
+      { "tag": "circle", "attrs": { "cx": 111, "cy": 50, "r": 12, "fill": "#ffd166" } }
+    ]
+  },
+  "html": "<div class=\"wrap\"><div class=\"hud\"><span>Mutări: <strong id=\"moves\">0</strong></span><span>Perechi: <strong id=\"pairs\">0/8</strong></span><button type=\"button\" id=\"reset-btn\">Amestecă</button></div><div id=\"grid\" class=\"grid\"></div><p id=\"msg\" class=\"msg\"></p></div>",
+  "css": ".wrap{display:grid;gap:12px;justify-items:center}.hud{width:100%;max-width:340px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}button{border:1px solid #334155;background:#1e293b;color:#f8fafc;border-radius:8px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(4,74px);gap:10px}.tile{width:74px;height:74px;font-size:28px;border-radius:12px;border:2px solid #a78bfa;background:#1c1345;color:#f8fafc;display:grid;place-items:center}.tile.open{background:#312272;border-color:#ffd166}.tile.matched{background:#166534;border-color:#4ade80}.msg{margin:0;min-height:22px;font-weight:700;color:#4ade80}",
+  "js": "const symbols=['★','◆','▲','●','✦','⬟','☀','⚡'];const gridEl=document.getElementById('grid'),movesEl=document.getElementById('moves'),pairsEl=document.getElementById('pairs'),msgEl=document.getElementById('msg');let cards=[],openIdx=[],locked=false,moves=0,matched=0;function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}function render(){const nodes=cards.map((c,i)=>{const b=document.createElement('button');b.type='button';b.className='tile'+(c.matched?' matched':(c.open?' open':''));b.textContent=c.open||c.matched?c.sym:'?';b.setAttribute('aria-label',c.open||c.matched?'Simbol '+c.sym:'Carte ascunsă '+(i+1));b.disabled=c.matched;b.addEventListener('click',()=>flip(i));return b;});gridEl.replaceChildren(...nodes);movesEl.textContent=String(moves);pairsEl.textContent=matched+'/8';}function flip(idx){if(locked||cards[idx].open||cards[idx].matched)return;cards[idx].open=true;openIdx.push(idx);render();if(openIdx.length===2){moves++;const[a,b]=openIdx;if(cards[a].sym===cards[b].sym){cards[a].matched=true;cards[b].matched=true;matched++;openIdx=[];render();if(matched===8)msgEl.textContent='Bravo! Toate perechile găsite în '+moves+' mutări.';}else{locked=true;setTimeout(()=>{cards[a].open=false;cards[b].open=false;openIdx=[];locked=false;render();},550);}}}function init(){cards=shuffle([...symbols,...symbols]).map(sym=>({sym,open:false,matched:false}));openIdx=[];locked=false;moves=0;matched=0;msgEl.textContent='';render();}document.getElementById('reset-btn').addEventListener('click',init);init();"
+}

@@ -1,0 +1,21 @@
+# Dependencies & runtime
+node_modules/
+*.log
+npm-debug.log*
+
+# Secrets & environment config
+.env
+.env.*
+!.env.example
+
+# Proprietary / private games stored outside the public repository
+vault/*
+!vault/.gitkeep
+!vault/README.md
+private-games/
+
+# Build & temporary artifacts
+dist/
+coverage/
+.DS_Store
+Thumbs.db

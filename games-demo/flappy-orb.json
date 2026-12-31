@@ -1,0 +1,20 @@
+{
+  "id": "flappy-orb",
+  "title": "Flappy Orb",
+  "category": "reflex",
+  "accent": "pink",
+  "featured": false,
+  "description": "Menține sfera în zbor și trece printre porțile laser fără să atingi marginile.",
+  "controls": "Space / Click / Tap pentru impuls",
+  "icon": {
+    "shapes": [
+      { "tag": "rect", "attrs": { "x": 96, "y": 10, "width": 20, "height": 30, "rx": 4, "fill": "#4ade80" } },
+      { "tag": "rect", "attrs": { "x": 96, "y": 64, "width": 20, "height": 28, "rx": 4, "fill": "#4ade80" } },
+      { "tag": "circle", "attrs": { "cx": 52, "cy": 48, "r": 14, "fill": "#f472b6" } },
+      { "tag": "circle", "attrs": { "cx": 57, "cy": 45, "r": 4, "fill": "#ffffff" } }
+    ]
+  },
+  "html": "<div class=\"wrap\"><div class=\"hud\"><span>Scor: <strong id=\"score\">0</strong></span><span>Record sesiune: <strong id=\"best\">0</strong></span><button type=\"button\" id=\"reset-btn\">Restart</button></div><canvas id=\"c\" width=\"500\" height=\"440\"></canvas></div>",
+  "css": ".wrap{display:grid;gap:10px;justify-items:center}.hud{width:100%;max-width:500px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700}button{border:1px solid #334155;background:#1e293b;color:#f8fafc;border-radius:8px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}#c{background:#090d1c;border:2px solid #f472b6;border-radius:14px;width:min(500px,94vw);height:auto}",
+  "js": "const c=document.getElementById('c'),ctx=c.getContext('2d'),scoreEl=document.getElementById('score'),bestEl=document.getElementById('best');let orb,pipes,score=0,best=0,started=false,over=false,frame=0;function init(){orb={x:120,y:c.height/2,vy:0,r:14};pipes=[];score=0;started=false;over=false;frame=0;scoreEl.textContent='0';}function flap(){if(over){init();return;}started=true;orb.vy=-6.6;}document.addEventListener('keydown',e=>{if(e.key===' '||e.key==='ArrowUp'){e.preventDefault();flap();}});c.addEventListener('pointerdown',flap);document.getElementById('reset-btn').addEventListener('click',init);function update(){if(!started||over)return;frame++;orb.vy+=0.34;orb.y+=orb.vy;if(frame%88===0){const gap=132,top=50+Math.random()*(c.height-gap-100);pipes.push({x:c.width+20,w:46,top,gap,passed:false});}for(const p of pipes){p.x-=3.2;if(!p.passed&&p.x+p.w<orb.x){p.passed=true;score++;scoreEl.textContent=String(score);if(score>best){best=score;bestEl.textContent=String(best);}}if(orb.x+orb.r>p.x&&orb.x-orb.r<p.x+p.w&&(orb.y-orb.r<p.top||orb.y+orb.r>p.top+p.gap)){over=true;}}pipes=pipes.filter(p=>p.x+p.w>-20);if(orb.y-orb.r<0||orb.y+orb.r>c.height)over=true;}function draw(){ctx.fillStyle='#090d1c';ctx.fillRect(0,0,c.width,c.height);for(const p of pipes){ctx.fillStyle='#4ade80';ctx.fillRect(p.x,0,p.w,p.top);ctx.fillRect(p.x,p.top+p.gap,p.w,c.height-(p.top+p.gap));}ctx.fillStyle='#f472b6';ctx.beginPath();ctx.arc(orb.x,orb.y,orb.r,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(orb.x+5,orb.y-4,4,0,Math.PI*2);ctx.fill();if(!started&&!over){ctx.fillStyle='#cbd5e1';ctx.textAlign='center';ctx.font='16px system-ui';ctx.fillText('Click sau Space pentru zbor',c.width/2,c.height/2+50);}if(over){ctx.fillStyle='rgba(9,13,28,0.82)';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#f8fafc';ctx.textAlign='center';ctx.font='bold 30px system-ui';ctx.fillText('Game Over',c.width/2,c.height/2-10);ctx.font='16px system-ui';ctx.fillStyle='#cbd5e1';ctx.fillText('Click sau Space pentru restart',c.width/2,c.height/2+24);}}function loop(){update();draw();requestAnimationFrame(loop);}init();requestAnimationFrame(loop);"
+}

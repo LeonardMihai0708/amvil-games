@@ -1,0 +1,32 @@
+{
+  "name": "friv-games-module",
+  "version": "1.0.0",
+  "description": "Modul reutilizabil și portal arcade gen Friv cu livrare protejată a jocurilor (fără descărcare directă, token-uri de unică folosință, iframe sandboxed și vault criptat AES-256-GCM).",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./security": "./src/security/index.mjs",
+    "./vault": "./src/vault/games-vault.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "dev": "node --watch src/server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "pack-game": "node src/cli/pack-game.mjs"
+  },
+  "keywords": [
+    "games-portal",
+    "friv",
+    "arcade-module",
+    "html5-games",
+    "anti-download",
+    "csp",
+    "sandbox",
+    "aes-256-gcm"
+  ],
+  "license": "MIT"
+}
