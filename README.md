@@ -1,6 +1,6 @@
-# FrivVault — Modul de Jocuri Protejat (Arcade gen Friv)
+# AMVIL GAMES — Modul de Jocuri Protejat (Arcade gen Friv)
 
-Portal arcade stil Friv și **modul HTTP reutilizabil** pentru Node.js (fără dependențe externe la runtime), construit pentru a fi **public și ușor de clonat** (`git clone`), oferind în același timp **protecție reală împotriva descărcării directe a jocurilor** de către utilizatorii site-ului și separarea pachetelor private față de repository-ul Git.
+Portal arcade stil Friv și **modul reutilizabil** (Node.js + adaptor PHP 8.4 / Apache pentru **Suita AMVIL**), construit pentru a fi **public și ușor de clonat** (`git clone`), oferind în același timp **protecție împotriva descărcării directe a fișierelor jocurilor** și separarea pachetelor private față de repository-ul Git.
 
 ---
 
@@ -8,17 +8,17 @@ Portal arcade stil Friv și **modul HTTP reutilizabil** pentru Node.js (fără d
 
 1. **Separare Git public vs. jocuri private (`./vault` în `.gitignore`):**
    * Repository-ul public conține motorul portalului, stratul de securitate și 6 mini-jocuri demo deschise (`./games-demo`) astfel încât aplicația să pornească imediat după `git clone`.
-   * Jocurile tale proprietare/comerciale se adaugă în `./vault/*.game.enc` (criptate **AES-256-GCM** cu `GAMES_VAULT_KEY`). Directorul `./vault` este exclus prin `.gitignore`, deci fișierele private nu ajung niciodată în repo-ul Git public.
-   * În producție poți seta `DISABLE_DEMO_GAMES=1` pentru a servi exclusiv jocurile din `./vault`.
+   * Jocurile tale proprietare/comerciale se criptează în format `.game.enc` cu **AES-256-GCM** și se pun în `./vault` (Node.js) sau `C:\SuitaVMS\Apps\AMVIL GAMES\fisiere\vault` (Suita AMVIL). Directorul `./vault` este exclus prin `.gitignore`.
+   * În producție poți seta `DISABLE_DEMO_GAMES=1` pentru a servi exclusiv jocurile criptate din vault.
 
 2. **Fără endpoint-uri de descărcare și fără fișiere statice expuse:**
-   * Cererile directe către `/vault/*`, `/games-demo/*`, `/src/*` sau `/.env` sunt respinse cu `403 Forbidden`.
-   * API-ul `/api/games` expune doar metadatele cardurilor (titlu, categorie, descriere, pictogramă), niciodată codul jocurilor.
+   * În Node.js: cererile către `/vault/*`, `/games-demo/*`, `/src/*`, `/.env` primesc `403`.
+   * În Apache/PHP (`SuitaVMS`): `cod/.htaccess` și `.htaccess` din subdirectoare blochează accesul direct (`Require all denied`) la `games-demo/`, `src/`, `*.json`, `*.enc`, iar `fisiere/` (vault, chei, SQLite) stă complet în afara directorului web `cod/`.
 
 3. **Ticket-uri HMAC-SHA256 de unică folosință + Fetch Metadata:**
-   * La accesarea portalului, utilizatorul primește un cookie de sesiune semnat (`HttpOnly`, `SameSite=Strict`, cu prefix `__Host-` pe HTTPS).
-   * Lansarea unui joc face `POST /api/games/:id/session`, care validează sesiunea, originea și rate-limit-ul și emite un ticket valabil **20 de secunde**, legat de `User-Agent`.
-   * `GET /play/:ticket` verifică `Sec-Fetch-Site: same-origin` și `Sec-Fetch-Dest: iframe`, apoi **consumă atomic** ticket-ul. Copierea link-ului într-un tab nou, `curl` sau reîmprospătarea URL-ului primesc `403 Forbidden`.
+   * La accesarea portalului, utilizatorul primește un cookie de sesiune semnat (`HttpOnly`, `SameSite=Strict`).
+   * Lansarea unui joc emite un ticket valabil **20 de secunde**, legat de `User-Agent`.
+   * Redarea verifică `Sec-Fetch-Site: same-origin` și `Sec-Fetch-Dest: iframe`, apoi **consumă atomic** ticket-ul. Copierea link-ului într-un tab nou, `curl` sau replay-ul primesc `403 Forbidden`.
 
 4. **Izolare strictă în player (`<iframe sandbox="allow-scripts">`):**
    * Fără `allow-downloads`, fără `allow-same-origin`, fără `allow-popups`, fără `allow-top-navigation`.
@@ -28,77 +28,43 @@ Portal arcade stil Friv și **modul HTTP reutilizabil** pentru Node.js (fără d
 
 ---
 
-## Cerințe & Pornire rapidă
-
-Necesită **Node.js >= 20** (zero `npm install` necesar).
+## Pornire rapidă (Node.js >= 20, fără `npm install`)
 
 ```sh
-# 1. Pornește serverul local
+# Pornește serverul local Node.js
 npm start
 
-# 2. Rulează suita de teste automate
+# Rulează suita de teste automate
 npm test
 ```
 
-Deschide în browser: `http://127.0.0.1:3000`
+Deschide: `http://127.0.0.1:3000`
 
 ---
 
-## Adăugarea unui joc privat criptat în `./vault`
+## Instalare în Suita AMVIL (`C:\SuitaVMS\Apps\AMVIL GAMES`)
 
-1. Copiază `.env.example` în `.env` și generează chei secrete:
-   ```sh
-   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-   ```
-2. Completează `GAMES_TICKET_SECRET` și `GAMES_VAULT_KEY` în `.env`.
-3. Împachetează un joc JSON (sau un folder cu `manifest.json`, `index.html`, `style.css`, `game.js`):
-   ```sh
-   npm run pack-game -- --input ./cale/catre/joc.json --out ./vault/jocul-meu.game.enc
-   ```
-4. Repornește serverul (`npm start`). Jocul apare automat în portal cu eticheta **Vault criptat**.
-
----
-
-## Integrare ca modul în altă aplicație Node.js / Express
-
-```js
-import express from 'express';
-import { createGamesModule } from './src/index.mjs';
-
-const app = express();
-
-app.use(
-  '/arcade',
-  createGamesModule({
-    basePath: '/arcade',
-    ticketSecret: process.env.GAMES_TICKET_SECRET,
-    vaultKey: process.env.GAMES_VAULT_KEY,
-    includeDemoGames: true,
-  })
-);
-
-app.listen(3000);
+```powershell
+npm run install-suitavms
 ```
+
+Scriptul [scripts/install-suitavms.ps1](scripts/install-suitavms.ps1) creează structura compatibilă `LayoutVersion: 2` (`aplicatie.json`, `cod/`, `fisiere/`, `copii/`, `jurnale/`), generează `cod/logo.png` și adaugă aplicația **AMVIL GAMES** în `C:\SuitaVMS\Portal\apps.json`. După instalare, apasă **Repornește serverul** în **Suita AMVIL** pentru a genera alias-ul Apache `/AMVIL GAMES/`.
+
+---
+
+## Adăugarea unui joc privat criptat în vault
+
+1. Generează pachetul criptat `.game.enc` (pentru Node.js folosește `GAMES_VAULT_KEY` din `.env`; pentru Suita AMVIL folosește `vault_key` din `C:\SuitaVMS\Apps\AMVIL GAMES\fisiere\config\secrets.json`):
+   ```sh
+   npm run pack-game -- --input ./cale/catre/joc.json --out "C:\SuitaVMS\Apps\AMVIL GAMES\fisiere\vault\jocul-meu.game.enc" --key "<64-hex>"
+   ```
+2. Jocul apare automat în portal cu eticheta **Vault criptat**.
 
 ---
 
 ## Publicare ca repository public pe GitHub / GitLab
 
-1. Creează un repository public nou pe GitHub/GitLab (fără README/gitignore inițial).
-2. Conectează remote-ul și trimite branch-ul `main`:
-   ```sh
-   git remote add origin https://github.com/<utilizator>/<repo>.git
-   git push -u origin main
-   ```
-
-## Structură proiect
-
-* `src/index.mjs` — entrypoint-ul modulului (`createGamesModule`)
-* `src/server.mjs` — server HTTP standalone
-* `src/security/` — antete CSP/Fetch Metadata, ticket-uri HMAC, rate limiter, criptare AES-256-GCM
-* `src/vault/` — loader catalog și decriptare la cerere
-* `src/templates/` — shell HTML portal și wrapper izolat pentru joc
-* `src/cli/pack-game.mjs` — utilitar CLI pentru criptarea jocurilor în `./vault`
-* `public/` — interfața Friv (`portal.css`, `portal.js`)
-* `games-demo/` — 6 mini-jocuri HTML5 jucabile imediat după clonare
-* `test/` — teste automate unitare și HTTP
+```sh
+git remote add origin https://github.com/<utilizator>/<repo>.git
+git push -u origin main
+```

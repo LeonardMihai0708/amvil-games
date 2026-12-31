@@ -16,7 +16,8 @@
     "start": "node src/server.mjs",
     "dev": "node --watch src/server.mjs",
     "test": "node --test test/*.test.mjs",
-    "pack-game": "node src/cli/pack-game.mjs"
+    "pack-game": "node src/cli/pack-game.mjs",
+    "install-suitavms": "powershell -ExecutionPolicy Bypass -File scripts/install-suitavms.ps1"
   },
   "keywords": [
     "games-portal",

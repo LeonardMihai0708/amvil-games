@@ -36,7 +36,7 @@ export function renderPlayerFrameHtml(bundle, nonce) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${safeTitle} | FrivVault Player</title>
+  <title>${safeTitle} | AMVIL GAMES Player</title>
   <link rel="icon" href="data:,">
   <style nonce="${safeNonce}">
     *, *::before, *::after { box-sizing: border-box; }

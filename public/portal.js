@@ -36,6 +36,19 @@ const CATEGORY_LABELS = {
 
 const basePath =
   document.querySelector('meta[name="games-base-path"]')?.getAttribute('content') ?? '';
+const apiStyle =
+  document.querySelector('meta[name="games-api-style"]')?.getAttribute('content') ?? 'rest';
+
+function getCatalogEndpoint() {
+  return apiStyle === 'php' ? 'api.php?action=games' : `${basePath}/api/games`;
+}
+
+function getSessionEndpoint(gameId) {
+  const id = encodeURIComponent(gameId);
+  return apiStyle === 'php'
+    ? `api.php?action=session&id=${id}`
+    : `${basePath}/api/games/${id}/session`;
+}
 
 const gamesGrid = document.getElementById('games-grid');
 const resultsCount = document.getElementById('results-count');
@@ -226,16 +239,13 @@ async function startIsolatedGameSession(game) {
   playerFrame.src = 'about:blank';
 
   try {
-    const resp = await fetch(
-      `${basePath}/api/games/${encodeURIComponent(game.id)}/session`,
-      {
-        method: 'POST',
-        credentials: 'same-origin',
-        headers: {
-          Accept: 'application/json',
-        },
-      }
-    );
+    const resp = await fetch(getSessionEndpoint(game.id), {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: {
+        Accept: 'application/json',
+      },
+    });
 
     const payload = await resp.json().catch(() => ({}));
     if (!resp.ok || !payload.playUrl) {
@@ -321,7 +331,7 @@ searchInput.addEventListener('input', () => {
 
 async function loadCatalog() {
   try {
-    const resp = await fetch(`${basePath}/api/games`, {
+    const resp = await fetch(getCatalogEndpoint(), {
       credentials: 'same-origin',
       headers: { Accept: 'application/json' },
     });

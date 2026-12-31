@@ -1,0 +1,10 @@
+Options -Indexes
+
+<FilesMatch "(?i)\.(json|enc|sqlite|sqlite-wal|sqlite-shm|key|env|log|md)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(src|games-demo|vault|config|data)(/|$) - [F,L]
+</IfModule>

@@ -27,8 +27,9 @@ export function renderPortalHtml({ nonce, basePath, totalGames, vaultCount }) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="games-base-path" content="${safeBase}">
+  <meta name="games-api-style" content="rest">
   <meta name="color-scheme" content="dark light">
-  <title>FrivVault — Modul de Jocuri Protejat</title>
+  <title>AMVIL GAMES — Modul de Jocuri Protejat</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23120e29'/%3E%3Cpath d='M8 12c0-2 1.5-3.5 3.5-3.5h9c2 0 3.5 1.5 3.5 3.5v8c0 2-1.5 3.5-3.5 3.5h-2L16 20l-2.5 3.5h-2C9.5 23.5 8 22 8 20v-8z' fill='%2338bdf8'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="${safeBase}/assets/portal.css">
 </head>
@@ -45,7 +46,7 @@ export function renderPortalHtml({ nonce, basePath, totalGames, vaultCount }) {
           <circle cx="23.5" cy="19" r="1.8" fill="#120e29"/>
         </svg>
         <div>
-          <p class="brand-name">FrivVault</p>
+          <p class="brand-name">AMVIL GAMES</p>
           <p class="brand-tagline">Arcade Web • Streaming izolat fără descărcare directă</p>
         </div>
       </div>
